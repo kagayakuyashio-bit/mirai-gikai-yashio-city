@@ -51,7 +51,7 @@ export default async function SessionBillsRoute({
     (await getGeneralQuestionsBySession(session.id)).length > 0;
 
   return (
-    <Container className="py-10">
+    <Container className="pt-24 pb-10 md:pt-10">
       <div className="mb-3 empty:hidden">
         <SessionScheduleBox session={session} />
       </div>

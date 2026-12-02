@@ -57,7 +57,7 @@ export default async function SessionQuestionsRoute({
   );
 
   return (
-    <Container className="py-10">
+    <Container className="pt-24 pb-10 md:pt-10">
       <h1 className="text-2xl font-bold mb-2">
         {formatSessionLabel(session)} 一般質問
       </h1>
