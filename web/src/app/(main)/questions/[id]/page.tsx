@@ -53,7 +53,7 @@ export default async function GeneralQuestionDetailPage({ params }: Props) {
   const dayLabel = formatQuestionDay(session?.slug, question.session_day);
 
   return (
-    <Container className="py-8 max-w-2xl">
+    <Container className="pt-24 pb-8 md:pt-8 max-w-2xl">
       <div className="mb-4">
         <Link
           href={backHref}
