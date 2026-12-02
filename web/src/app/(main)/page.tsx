@@ -5,6 +5,7 @@ import { GeneralQuestionsBanner } from "@/components/top/general-questions-banne
 import { Hero } from "@/components/top/hero";
 import { PastSessionsSection } from "@/components/top/past-sessions-section";
 import { SessionBillsListBox } from "@/components/top/session-bills-list-box";
+import { SessionScheduleBox } from "@/components/top/session-schedule-box";
 import { TeamMirai } from "@/components/top/team-mirai";
 import { siteConfig } from "@/config/site.config";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
@@ -94,8 +95,11 @@ export default async function Home() {
               />
             )}
 
-            {/* 一般質問への入口 */}
+            {/* 日程と一般質問への入口 */}
             <div className="flex flex-col gap-3">
+              {displaySession && (
+                <SessionScheduleBox session={displaySession} />
+              )}
               <GeneralQuestionsBanner sessions={sessionsWithQuestions} />
               <BudgetOverviewBox />
             </div>
