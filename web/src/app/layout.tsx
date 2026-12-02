@@ -1,22 +1,12 @@
+// フォントはサイト側に持たせる（公開時に Google へ取りに行かない）
+import "@fontsource-variable/noto-sans-jp";
+import "@fontsource-variable/lexend-giga";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { Lexend_Giga, Noto_Sans_JP } from "next/font/google";
 import NextTopLoader from "nextjs-toploader";
-import { siteConfig } from "@/config/site.config";
 import type { ReactNode } from "react";
+import { siteConfig } from "@/config/site.config";
 import { env } from "@/lib/env";
-
-const notoSansJP = Noto_Sans_JP({
-  variable: "--font-noto-sans-jp",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-});
-
-const lexendGiga = Lexend_Giga({
-  variable: "--font-lexend-giga",
-  subsets: ["latin"],
-  weight: ["400", "500", "700", "800", "900"],
-});
 
 const ogImage = {
   url: "/ogp.jpg",
@@ -77,9 +67,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      <body
-        className={`${notoSansJP.variable} ${lexendGiga.variable} font-sans antialiased bg-mirai-surface-light`}
-      >
+      <body className="font-sans antialiased bg-mirai-surface-light">
         <NextTopLoader showSpinner={false} color="#a495d6" />
         {children}
       </body>

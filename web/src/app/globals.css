@@ -124,6 +124,8 @@
 }
 
 :root {
+  --font-noto-sans-jp: "Noto Sans JP Variable", "Noto Sans JP", sans-serif;
+  --font-lexend-giga: "Lexend Giga Variable", "Lexend Giga";
   --radius: 0.625rem;
   --background: #f7f4ee;
   --foreground: oklch(0.145 0 0);
