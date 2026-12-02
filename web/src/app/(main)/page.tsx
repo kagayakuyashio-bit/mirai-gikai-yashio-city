@@ -92,15 +92,15 @@ export default async function Home() {
                 sessionLabels={sessionLabels}
                 sessionName={displaySessionName ?? undefined}
               />
-            </div>
 
-            {/* 表示中の定例会の提出議案一覧（クリックで全議案を表示） */}
-            {displaySession && (
-              <SessionBillsListBox
-                session={displaySession}
-                bills={displaySessionBills}
-              />
-            )}
+              {/* 表示中の定例会の提出議案一覧（クリックで全議案を表示） */}
+              {displaySession && (
+                <SessionBillsListBox
+                  session={displaySession}
+                  bills={displaySessionBills}
+                />
+              )}
+            </div>
 
             {/* 一般質問への入口 */}
             <div className="flex flex-col gap-3">
