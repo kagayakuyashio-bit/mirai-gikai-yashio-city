@@ -80,12 +80,19 @@ export default async function Home() {
       <Container className="">
         <div className="py-10">
           <main className="flex flex-col gap-16">
-            {/* 注目の議案セクション */}
-            <FeaturedBillSection
-              bills={featuredBills}
-              sessionLabels={sessionLabels}
-              sessionName={displaySessionName ?? undefined}
-            />
+            <div className="flex flex-col gap-6">
+              {/* 表示中の定例会の日程（クリックで開く） */}
+              {displaySession && (
+                <SessionScheduleBox session={displaySession} />
+              )}
+
+              {/* 注目の議案セクション */}
+              <FeaturedBillSection
+                bills={featuredBills}
+                sessionLabels={sessionLabels}
+                sessionName={displaySessionName ?? undefined}
+              />
+            </div>
 
             {/* 表示中の定例会の提出議案一覧（クリックで全議案を表示） */}
             {displaySession && (
@@ -95,11 +102,8 @@ export default async function Home() {
               />
             )}
 
-            {/* 日程と一般質問への入口 */}
+            {/* 一般質問への入口 */}
             <div className="flex flex-col gap-3">
-              {displaySession && (
-                <SessionScheduleBox session={displaySession} />
-              )}
               <GeneralQuestionsBanner sessions={sessionsWithQuestions} />
               <BudgetOverviewBox />
             </div>
