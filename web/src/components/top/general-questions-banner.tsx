@@ -13,7 +13,8 @@ type GeneralQuestionsBannerProps = {
   sessions: BannerSession[];
 };
 
-const DESCRIPTION = "どの議員がどんなテーマを質問したかを一覧で見られます";
+const DESCRIPTION =
+  "どの議員がどのようなテーマで質問しているかを一覧で見られます";
 
 /**
  * 「一般質問」の案内。
