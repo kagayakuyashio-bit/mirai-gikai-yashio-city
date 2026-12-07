@@ -4,6 +4,7 @@ import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatDateJST } from "@/lib/utils/date";
 import type { BillWithContent } from "../../../shared/types";
 import { resolveSubmittedDate } from "../../../shared/utils/bill-dates";
+import { BillIcon } from "./bill-icon";
 import { BillStatusBadge } from "./bill-status-badge";
 import { BillTag } from "./bill-tag";
 
@@ -49,13 +50,16 @@ export function BillCard({ bill, sessionLabel }: BillCardProps) {
         <div className="flex-1">
           <CardHeader>
             <div className="flex flex-col gap-3">
-              {(sessionLabel || bill.bill_number) && (
-                <span className="text-xs font-medium text-muted-foreground">
-                  {sessionLabel}
-                  {sessionLabel && bill.bill_number && "　｜　"}
-                  {bill.bill_number}
-                </span>
-              )}
+              <div className="flex items-center gap-3">
+                <BillIcon bill={bill} />
+                {(sessionLabel || bill.bill_number) && (
+                  <span className="text-xs font-medium text-muted-foreground">
+                    {sessionLabel}
+                    {sessionLabel && bill.bill_number && "　｜　"}
+                    {bill.bill_number}
+                  </span>
+                )}
+              </div>
               <CardTitle className="text-2xl/8 tracking-normal">
                 {displayTitle}
               </CardTitle>

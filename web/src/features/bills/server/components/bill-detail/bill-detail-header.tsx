@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { getInterviewLPLink } from "@/features/interview-config/shared/utils/interview-links";
 import { formatDateJST } from "@/lib/utils/date";
 import { BillDetailShareButton } from "../../../client/components/bill-detail/bill-detail-share-button";
+import { BillIcon } from "../../../client/components/bill-list/bill-icon";
 import { BillStatusBadge } from "../../../client/components/bill-list/bill-status-badge";
 import { BillTag } from "../../../client/components/bill-list/bill-tag";
 import { getBillShareData } from "../../../client/utils/share";
@@ -48,11 +49,14 @@ export async function BillDetailHeader({
       )}
 
       <div className="px-4 pt-8 mb-3">
-        {bill.bill_number && (
-          <p className="text-xs font-medium text-muted-foreground mb-1">
-            {bill.bill_number}
-          </p>
-        )}
+        <div className="mb-2 flex items-center gap-3">
+          <BillIcon bill={bill} className="size-12" />
+          {bill.bill_number && (
+            <p className="text-xs font-medium text-muted-foreground">
+              {bill.bill_number}
+            </p>
+          )}
+        </div>
         {displayTitle && (
           <h1 className="text-2xl font-bold mb-3">{displayTitle}</h1>
         )}

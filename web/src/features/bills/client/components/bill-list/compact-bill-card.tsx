@@ -3,6 +3,7 @@ import { Card } from "@/components/ui/card";
 import { formatDateJST } from "@/lib/utils/date";
 import type { BillWithContent } from "../../../shared/types";
 import { resolveSubmittedDate } from "../../../shared/utils/bill-dates";
+import { BillIcon } from "./bill-icon";
 import { BillStatusBadge } from "./bill-status-badge";
 
 interface CompactBillCardProps {
@@ -24,8 +25,11 @@ export function CompactBillCard({ bill, className }: CompactBillCardProps) {
       className={`border-[0.5px] border-mirai-text-placeholder rounded-2xl shadow-none hover:bg-muted/50 transition-colors overflow-hidden ${className ?? ""}`}
     >
       <div className="flex">
+        {/* 議案の種類を表す小さな絵 */}
+        <BillIcon bill={bill} className="ml-4 mt-4 self-start" />
+
         {/* コンテンツエリア */}
-        <div className="flex-1 p-4 flex flex-col gap-2">
+        <div className="flex-1 p-4 pl-3 flex flex-col gap-2">
           <h3 className="font-bold text-[15px] leading-[1.6] line-clamp-2">
             {displayTitle}
           </h3>
